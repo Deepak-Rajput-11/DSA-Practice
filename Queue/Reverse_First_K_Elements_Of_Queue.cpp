@@ -19,8 +19,9 @@ void reverseQueue(queue<int> &q, int k)
         q.push(s.top());
         s.pop();
     }
+
     // After this queue is 40 50 30 20 10
-    // This will take the first 2 element from queue and push at at end
+    // The next loop will take the first 2 element from queue and push at at end
     int remaining = q.size() - k;
 
     while (remaining > 0)
