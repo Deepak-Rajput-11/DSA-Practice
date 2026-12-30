@@ -1,32 +1,67 @@
+// #include <iostream>
+// using namespace std;
+
+// int main()
+// {
+//     int arr[10] = {1, 0, 2, 0, 3, 0, 0, 12, 36, 58};
+
+//     for (int i = 0; i < 10; i++)
+//     {
+//         cout << arr[i] << " ";
+//     }
+
+//     cout << endl;
+//     for (int i = 0; i < 10; i++)
+//     {
+//         for (int j = 0; j < 9 - i; j++)
+//         {
+//             if (arr[j] == 0)
+//             {
+//                 int temp = arr[j];
+//                 arr[j] = arr[j + 1];
+//                 arr[j + 1] = temp;
+//             }
+//         }
+//     }
+
+//     for (int i = 0; i < 10; i++)
+//     {
+//         cout << arr[i] << " ";
+//     }
+//     return 0;
+// }
+
+// Better Approach
+
 #include <iostream>
 using namespace std;
 
-int main()
+int MoveZero(int arr[], int n)
 {
-    int arr[10] = {1, 0, 2, 0, 3, 0, 0, 12, 36, 58};
-
-    for (int i = 0; i < 10; i++)
+    int j = 0;
+    for (int i = 0; i < n; i++)
     {
-        cout << arr[i] << " ";
-    }
 
-    cout << endl;
-    for (int i = 0; i < 10; i++)
-    {
-        for (int j = 0; j < 9 - i; j++)
+        if (arr[i] != 0)
         {
-            if (arr[j] == 0)
-            {
-                int temp = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = temp;
-            }
+            swap(arr[i], arr[j]);
+            j++;
         }
     }
+}
 
-    for (int i = 0; i < 10; i++)
+int main()
+{
+
+    int arr[] = {1, 0, 2, 0, 3, 0, 0, 12, 36, 58};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    MoveZero(arr, n);
+
+    for (auto x : arr)
     {
-        cout << arr[i] << " ";
+        cout << x << " ";
     }
+
     return 0;
 }
